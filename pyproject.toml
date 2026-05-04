@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "apicmp"
+version = "0.1.0"
+description = "Structurally diff two JSON responses or files — find added, removed, type-changed, and drifted fields"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "gitwingo", email = "gitwingo@users.noreply.github.com" }
+]
+keywords = ["api", "json", "diff", "http", "testing", "cli", "developer-tools", "rest"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "httpx>=0.27.0,<1.0",
+  "rich>=13.7.0",
+  "typer>=0.12.0",
+]
+
+[project.scripts]
+apicmp = "apicmp:app"
+
+[project.urls]
+Homepage      = "https://github.com/gitwingo/apicmp"
+Repository    = "https://github.com/gitwingo/apicmp"
+"Bug Tracker" = "https://github.com/gitwingo/apicmp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["apicmp"]
